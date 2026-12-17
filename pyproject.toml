@@ -1,0 +1,25 @@
+[project]
+name = "sauron"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Zakariya Rehman", email = "zaksterYT@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "batgrl>=0.51.3",
+    "numpy>=2.5.5",
+    "pillow>=13.0.0",
+    "rich>=15.0.0",
+    "ruff>=0.17.7",
+    "textual>=8.2.8",
+    "textual-image[textual]>=0.14.4",
+]
+
+[project.scripts]
+sauron = "sauron:main"
+
+[build-system]
+requires = ["uv_build>=0.13.0,<0.14.0"]
+build-backend = "uv_build"
