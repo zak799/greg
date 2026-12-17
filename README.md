@@ -4,6 +4,14 @@
 Greg is a terminal-rendered eye animation. It draws a 88 x 36 ANSI true-color
 image, follows the mouse cursor, and simulates pupil movement and blinking.
 
+
+## Demo
+
+
+![Greg](src/assets/image.png "Greg")
+
+![Greg](src/assets/main.mp4 "Greg")
+
 ## Requirements
 
 - Python 3.12 or newer
