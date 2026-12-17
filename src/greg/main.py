@@ -6,9 +6,9 @@ import termios
 import time
 import tty
 
-from sauron.eye.eye import generate_eye, set_eye_color, set_eye_color_rgb
-from sauron.utils.animations import clamp, smoothstep
-from sauron.utils.config import (
+from greg.eye.eye import generate_eye, set_eye_color, set_eye_color_rgb
+from greg.utils.animations import clamp, smoothstep
+from greg.utils.config import (
     EYE_COLORS,
     FRAME_TIME,
     HEIGHT,

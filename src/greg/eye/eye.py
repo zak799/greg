@@ -1,7 +1,7 @@
 import math
 
-from sauron.utils.animations import clamp, lerp_rgb, smoothstep
-from sauron.utils.config import (
+from greg.utils.animations import clamp, lerp_rgb, smoothstep
+from greg.utils.config import (
     CHAR_MAX,
     CHARS,
     EYE_COLORS,

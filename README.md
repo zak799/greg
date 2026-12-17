@@ -1,6 +1,6 @@
-# Sauron
+# greg
 
-Sauron is a terminal-rendered eye animation. It draws a 88 x 36 ANSI true-color
+greg is a terminal-rendered eye animation. It draws a 88 x 36 ANSI true-color
 image, follows the mouse cursor, and simulates pupil movement and blinking.
 
 ## Requirements
@@ -16,7 +16,7 @@ Clone the repository and install the project and dependencies:
 
 ```bash
 git clone <repository-url>
-cd sauron
+cd greg
 uv sync
 ```
 
@@ -25,10 +25,10 @@ uv sync
 Start the terminal animation with:
 
 ```bash
-uv run sauron
+uv run greg
 ```
 
-On startup, Sauron asks you to select an eye color:
+On startup, greg asks you to select an eye color:
 
 | Key | Color |
 | --- | --- |
@@ -61,7 +61,7 @@ The eye also blinks automatically at intervals.
 The application uses terminal escape sequences for raw input, screen rendering,
 cursor control, true-color output, and mouse reporting.
 
-1. `sauron.main:main` enables the terminal's raw mode and mouse tracking.
+1. `greg.main:main` enables the terminal's raw mode and mouse tracking.
 2. It collects a color choice and reads mouse events as ANSI escape sequences.
 3. Target gaze coordinates are smoothed toward the current cursor position.
 4. `generate_eye()` builds the frame one character at a time.
@@ -78,7 +78,7 @@ cursor control, true-color output, and mouse reporting.
 ## Project structure
 
 ```text
-src/sauron/
+src/greg/
   __init__.py       Installed package entry point
   main.py           Terminal input loop and rendering loop
   eye/eye.py        Eye frame generator and iris colors
@@ -92,7 +92,7 @@ src/sauron/
 Run directly from the source tree:
 
 ```bash
-uv run sauron
+uv run greg
 ```
 
 Format and lint Python sources with the configured Ruff dependency:
