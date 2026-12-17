@@ -1,4 +1,3 @@
-
 import math
 import os
 import select
@@ -17,7 +16,7 @@ from sauron.utils.config import (
     WIDTH,
     IRIS_INNER,
     IRIS_MID,
-    IRIS_OUTER
+    IRIS_OUTER,
 )
 
 
@@ -55,9 +54,7 @@ def read_rgb(fd):
         raise ValueError("RGB values must be integers.") from None
 
     if len(rgb) != 3 or any(not 0 <= value <= 255 for value in rgb):
-        raise ValueError(
-            "RGB values must contain three integers between 0 and 255."
-        )
+        raise ValueError("RGB values must contain three integers between 0 and 255.")
 
     return rgb
 
@@ -146,9 +143,7 @@ def main():
             manual_blink = 1.0
 
             if blink_started is not None:
-                progress = (
-                    frame_start - blink_started
-                ) / blink_duration
+                progress = (frame_start - blink_started) / blink_duration
 
                 if progress >= 1.0:
                     blink_started = None
@@ -177,14 +172,7 @@ def main():
                 time.sleep(FRAME_TIME - frame_elapsed)
 
     finally:
-        sys.stdout.write(
-            "\033[?1003l"
-            "\033[?1006l"
-            "\033[?25h"
-            "\033[0m"
-            "\033[2J"
-            "\033[H"
-        )
+        sys.stdout.write("\033[?1003l\033[?1006l\033[?25h\033[0m\033[2J\033[H")
         sys.stdout.flush()
         termios.tcsetattr(fd, termios.TCSADRAIN, old_settings)
 

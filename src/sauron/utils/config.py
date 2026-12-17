@@ -12,7 +12,7 @@ FRAME_TIME = 1.0 / TARGET_FPS
 
 ASPECT_RATIO = 2.0
 
-NORMALISED_X= [
+NORMALISED_X = [
     ((x / (WIDTH - 1)) * 2.0 - 1.0) * (WIDTH / (HEIGHT * ASPECT_RATIO))
     for x in range(WIDTH)
 ]
