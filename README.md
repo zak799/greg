@@ -24,7 +24,7 @@ https://github.com/user-attachments/assets/66d2185a-6c67-4e75-bb15-3cb3583694a4
 Clone the repository and install the project and dependencies:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/zak799/greg.git
 cd greg
 uv sync
 ```
