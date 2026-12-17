@@ -1,6 +1,7 @@
-# greg
+![Greg](src/assets/greg.png "Greg")
 
-greg is a terminal-rendered eye animation. It draws a 88 x 36 ANSI true-color
+
+Greg is a terminal-rendered eye animation. It draws a 88 x 36 ANSI true-color
 image, follows the mouse cursor, and simulates pupil movement and blinking.
 
 ## Requirements
