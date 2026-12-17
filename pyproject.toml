@@ -11,6 +11,7 @@ dependencies = [
     "batgrl>=0.51.3",
     "numpy>=2.5.5",
     "pillow>=13.0.0",
+    "pytest>=9.2.0",
     "rich>=15.0.0",
     "ruff>=0.17.7",
     "textual>=8.2.8",
