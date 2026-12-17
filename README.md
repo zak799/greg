@@ -10,8 +10,7 @@ image, follows the mouse cursor, and simulates pupil movement and blinking.
 
 ![Greg](src/assets/image.png "Greg")
 
-<video src="src/assets/main.mp4" controls></video>
-
+<iframe src="https://streamable.com/e/vjcl53" width="100%" height="100%" frameborder="0" allowfullscreen style="width:100%;height:100%;position:absolute;left:0px;top:0px;overflow:hidden;"></iframe>
 
 ## Requirements
 
