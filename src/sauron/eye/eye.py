@@ -1,9 +1,9 @@
 import math
 
-from sauron.utils.animations import clamp, smoothstep, lerp_rgb
+from sauron.utils.animations import clamp, lerp_rgb, smoothstep
 from sauron.utils.config import (
-    CHARS,
     CHAR_MAX,
+    CHARS,
     EYE_COLORS,
     IRIS_INNER,
     IRIS_MID,
@@ -11,7 +11,6 @@ from sauron.utils.config import (
     NORMALISED_X,
     NORMALISED_Y,
 )
-
 
 skin_dark = (48, 32, 26)
 skin_mid = (135, 92, 74)
@@ -28,10 +27,17 @@ def generate_eye(
     look_y=0.0,
     blink=1.0,
     pupil_scale=1.0,
-    iris_inner=IRIS_INNER,
-    iris_mid=IRIS_MID,
-    iris_outer=IRIS_OUTER,
+    iris_inner=None,
+    iris_mid=None,
+    iris_outer=None,
 ):
+    if iris_inner is None:
+        iris_inner = IRIS_INNER
+    if iris_mid is None:
+        iris_mid = IRIS_MID
+    if iris_outer is None:
+        iris_outer = IRIS_OUTER
+
     lines = []
 
     upper_opening = clamp(blink * 0.62, 0.015, 0.70)
@@ -265,10 +271,26 @@ def generate_eye(
 
 
 def set_eye_color(choice):
+    global IRIS_INNER, IRIS_MID, IRIS_OUTER
+
     if choice not in EYE_COLORS:
         return IRIS_INNER, IRIS_MID, IRIS_OUTER
 
     _, inner, middle = EYE_COLORS[choice]
     outer = tuple(int(channel * 0.55) for channel in middle)
 
-    return inner, middle, outer
+    IRIS_INNER = inner
+    IRIS_MID = middle
+    IRIS_OUTER = outer
+
+    return IRIS_INNER, IRIS_MID, IRIS_OUTER
+
+
+def set_eye_color_rgb(rgb):
+    global IRIS_INNER, IRIS_MID, IRIS_OUTER
+
+    IRIS_INNER = rgb
+    IRIS_MID = tuple(int(channel * 0.7) for channel in rgb)
+    IRIS_OUTER = tuple(int(channel * 0.4) for channel in rgb)
+
+    return IRIS_INNER, IRIS_MID, IRIS_OUTER

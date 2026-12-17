@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from sauron!")
+    from sauron.main import main as run
+
+    run()

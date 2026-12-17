@@ -6,7 +6,7 @@ import termios
 import time
 import tty
 
-from sauron.eye.eye import generate_eye, set_eye_color
+from sauron.eye.eye import generate_eye, set_eye_color, set_eye_color_rgb
 from sauron.utils.animations import clamp, smoothstep
 from sauron.utils.config import (
     EYE_COLORS,
@@ -14,9 +14,6 @@ from sauron.utils.config import (
     HEIGHT,
     MOUSE_RE,
     WIDTH,
-    IRIS_INNER,
-    IRIS_MID,
-    IRIS_OUTER,
 )
 
 
@@ -59,12 +56,6 @@ def read_rgb(fd):
     return rgb
 
 
-def update_eye_color(rgb):
-    IRIS_INNER = rgb
-    IRIS_MID = tuple(int(channel * 0.7) for channel in rgb)
-    IRIS_OUTER = tuple(int(channel * 0.4) for channel in rgb)
-
-
 def main():
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr(fd)
@@ -86,7 +77,7 @@ def main():
         choice = read_choice(fd)
 
         if choice == "8":
-            update_eye_color(read_rgb(fd))
+            set_eye_color_rgb(read_rgb(fd))
         else:
             set_eye_color(choice)
 
