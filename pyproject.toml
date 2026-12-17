@@ -1,5 +1,5 @@
 [project]
-name = "sauron"
+name = "greg"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -18,7 +18,7 @@ dependencies = [
 ]
 
 [project.scripts]
-sauron = "sauron:main"
+greg = "greg:main"
 
 [build-system]
 requires = ["uv_build>=0.13.0,<0.14.0"]

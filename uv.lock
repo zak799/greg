@@ -324,7 +324,7 @@ wheels = [
 ]
 
 [[package]]
-name = "sauron"
+name = "greg"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
