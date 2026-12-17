@@ -10,7 +10,8 @@ image, follows the mouse cursor, and simulates pupil movement and blinking.
 
 ![Greg](src/assets/image.png "Greg")
 
-![Greg](src/assets/main.mp4 "Greg")
+<video src="src/assets/main.mp4" controls></video>
+
 
 ## Requirements
 
